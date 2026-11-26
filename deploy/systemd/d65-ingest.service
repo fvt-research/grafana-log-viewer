@@ -8,8 +8,8 @@ Type=oneshot
 WorkingDirectory=/home/ubuntu/ingest/current
 EnvironmentFile=-/etc/ingest/ingest.env
 ExecStart=/home/ubuntu/ingest/current/deploy/bin/run_d65_ingest.sh
-StandardOutput=append:/home/ubuntu/ingest/logs/d65.log
-StandardError=append:/home/ubuntu/ingest/logs/d65.log
+StandardOutput=journal
+StandardError=journal
 Nice=10
 
 [Install]

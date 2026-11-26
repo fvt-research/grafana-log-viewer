@@ -11,8 +11,8 @@ ExecStart=/home/ubuntu/ingest/clayton-current/deploy/bin/run_clayton_ingest.sh
 ExecStopPost=-/usr/bin/docker stop -t 30 clayton-ingest
 TimeoutStartSec=infinity
 TimeoutStopSec=45
-StandardOutput=append:/home/ubuntu/ingest/logs/clayton.log
-StandardError=append:/home/ubuntu/ingest/logs/clayton.log
+StandardOutput=journal
+StandardError=journal
 Nice=10
 
 [Install]

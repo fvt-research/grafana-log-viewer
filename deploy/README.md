@@ -52,8 +52,8 @@ server ingestion continues using S3 streaming.
 tailscale ssh ubuntu@victoriametrics
 systemctl --user list-timers | grep ingest
 systemctl --user status d65-ingest.service b3sr-ingest.service
-tail -n 200 /home/ubuntu/ingest/logs/d65.log
-tail -n 200 /home/ubuntu/ingest/logs/b3sr.log
+journalctl --user -u d65-ingest.service -n 200 --no-pager
+journalctl --user -u b3sr-ingest.service -n 200 --no-pager
 ```
 
 ## Rollback
@@ -159,7 +159,7 @@ On the host:
 ```bash
 systemctl --user status clayton-ingest.service clayton-ingest.timer
 systemctl --user list-timers clayton-ingest.timer
-tail -n 100 /home/ubuntu/ingest/logs/clayton.log
+journalctl --user -u clayton-ingest.service -n 100 --no-pager
 ls -lh /home/ubuntu/ingest/cursor/clayton.sqlite*
 curl --fail http://127.0.0.1:8433/health
 curl --fail --get http://127.0.0.1:8433/api/v1/query \
