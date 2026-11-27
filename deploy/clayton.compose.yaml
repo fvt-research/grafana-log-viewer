@@ -6,7 +6,7 @@ services:
     cpus: 1
     command:
       - -storageDataPath=/storage
-      - -retentionPeriod=10y
+      - -retentionPeriod=3M
       - -memory.allowedBytes=768MiB
       - -storage.minFreeDiskSpaceBytes=10GB
     ports:

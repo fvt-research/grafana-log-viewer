@@ -84,10 +84,12 @@ decoder runtime including Clayton DBC/assets, and creates:
 - Compose project `clayton` on existing external `victoriametrics_default`;
 - VM data at `/home/ubuntu/victoriametrics/data/victoriametrics-clayton`.
 
-VM retention is 10 years, **not** a disk quota. Monitor free disk during backfill
-(host initially has about 69 GB free). Inventory is roughly 172,000 MF4 objects /
-768 GiB raw across five devices: full backfill takes many polls and storage must
-be monitored/expanded. VM refuses writes below 10 GB free using
+VM retention is three months (93 days), **not** a disk quota. Older partitions
+are removed asynchronously, so disk space may not be reclaimed immediately.
+The ingester still scans all source history; files containing samples outside
+retention can fail and retry.
+Inventory is roughly 172,000 MF4 objects / 768 GiB raw across five devices.
+VM refuses writes below 10 GB free using
 `-storage.minFreeDiskSpaceBytes=10GB`; failed sends must not advance checkpoints.
 There is no automatic retention adjustment or downsampling. VM is limited to 1 GiB RAM / 1 CPU,
 MCP to 768 MiB / 0.5 CPU (Go memory target 512 MiB), ingestion to 1 GiB /
